@@ -1,0 +1,17 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: pbkk-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Pbkk@2026Strong!"
+      MSSQL_PID: "Developer"
+      TZ: "Asia/Jakarta"
+    ports:
+      - "1433:1433"
+    volumes:
+      - pbkk_sql_data:/var/opt/mssql
+      - ./init_studentdb.sql:/docker-entrypoint-initdb.d/init_studentdb.sql:ro
+
+volumes:
+  pbkk_sql_data:
